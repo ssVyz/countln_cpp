@@ -33,7 +33,8 @@ int main(int argc, char *argv[]) {
     // check the valid, help and version fields via helper function. exit early if necessary.
     bool exit_early = help_version(args);
     if (exit_early) return 0;
-    /// head into the main application module that orchestrates the run.
+    // set verbose flag.
+    bool verbose_flag = args.flag_exists("--verbose");
 
 
 
