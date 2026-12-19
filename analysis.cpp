@@ -25,9 +25,10 @@ bool has_extensions(extensions_container c) {
     return true;
 }
 
-/// FILEFINDER RECURSIVE FUNCTION
-////////////////////////////////
-filepath_container find_files(std::filesystem::path cur_dir, const extensions_container& ext, bool verbose, bool find_hidden) {
+
+/// RECURSIVE FUNCTION entry point
+///////////////////////////////
+filepath_container find_files_starter(std::filesystem::path cur_dir, const extensions_container& ext, bool verbose, bool find_hidden)
     // Use result_vec for easier processing in the loops. return product will be the result_container, can be returned early as nullopt
     filepath_container result_container{std::nullopt};
     std::vector<std::filesystem::path> result_vec;
@@ -35,9 +36,17 @@ filepath_container find_files(std::filesystem::path cur_dir, const extensions_co
     // Does the extensions container have any extensions? If yes, make a working copy of the extensions
     bool any_extension = !has_extensions(ext);
     if (!any_extension) {
-        std::vector<std::string> exts = ext.value();
+        std::vector<std::string> exts = ext.extensions.value();
     }
-    /// The part above will execute on every recursive call. Maybe break up the function
+    /// recursive function call
+    result_vec = find_files(cur_dir, exts, any_extension, verbose, hidden);
+    result_container.paths = result_vec;
+    return result_container;
+
+
+/// FILEFINDER RECURSIVE FUNCTION
+////////////////////////////////
+std::vector<std::filesystem::path> find_files(std::filesystem::path cur_dir, const std::vector<std::string>& exts, bool any_extension, bool verbose, bool find_hidden) {
     //// Main loop for finding files
     /// Walks all folders and adds found files to the filepath list
     for (const auto& item : std::filesystem::directory_iterator(cur_dir)) {

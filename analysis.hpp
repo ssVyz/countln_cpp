@@ -18,7 +18,6 @@ struct filepath_container {
 };
 
 struct extensions_container {
-    // just kidding, this one will probably have behavior
     std::optional<std::vector<std::string>> extensions;
 };
 
@@ -26,7 +25,9 @@ struct extensions_container {
 // functions
 counter add_counts(counter a, counter b);
 
-std::vector<std::filesystem::path> find_files(std::filesystem::path cur_dir, const xtensions_container& ext, bool verbose, bool find_hidden);
+filepath_container find_files_starter(std::filesystem::path cur_dir, const extensions_container& ext, bool verbose, bool find_hidden);
+
+std::vector<std::filesystem::path> find_files(std::filesystem::path cur_dir, const extensions_container& ext, bool any_extension, bool verbose, bool find_hidden);
 
 counter execute_count(std::vector<std::filesystem::path> vec);
 
