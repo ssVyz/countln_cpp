@@ -25,33 +25,58 @@ bool has_extensions(extensions_container c) {
     return true;
 }
 
+// check if extension exists in an extension vector, helper
+bool extension_exists(const std::vector<std::string>& exts, std::string query) {
+    bool res = false;
+    for (const std::string& item : exts) {
+        if (item == query) res = true;
+        break;
+    }
+    return res;
+}
+
+// helper function that figures out if a path is a hidden folder, i.e. first letter is a "."
+bool is_hidden(const std::filesystem::path& item) {
+
+    return false;
+}
+
 
 /// RECURSIVE FUNCTION entry point
 ///////////////////////////////
-filepath_container find_files_starter(std::filesystem::path cur_dir, const extensions_container& ext, bool verbose, bool find_hidden)
+filepath_container find_files_starter(const std::filesystem::path& cur_dir, const extensions_container& ext, const bool verbose, const bool find_hidden) {
     // Use result_vec for easier processing in the loops. return product will be the result_container, can be returned early as nullopt
     filepath_container result_container{std::nullopt};
     std::vector<std::filesystem::path> result_vec;
     if (!std::filesystem::exists(cur_dir)) return result_container;
     // Does the extensions container have any extensions? If yes, make a working copy of the extensions
     bool any_extension = !has_extensions(ext);
+    std::vector<std::string> exts;
     if (!any_extension) {
-        std::vector<std::string> exts = ext.extensions.value();
+        exts = ext.extensions.value();
     }
     /// recursive function call
     result_vec = find_files(cur_dir, exts, any_extension, verbose, hidden);
+    // check return and return a container
+    if (result_vec.empty()) return result_container;
     result_container.paths = result_vec;
     return result_container;
+}
 
 
 /// FILEFINDER RECURSIVE FUNCTION
 ////////////////////////////////
-std::vector<std::filesystem::path> find_files(std::filesystem::path cur_dir, const std::vector<std::string>& exts, bool any_extension, bool verbose, bool find_hidden) {
+std::vector<std::filesystem::path> find_files(const std::filesystem::path& cur_dir, const std::vector<std::string>& exts, const bool any_extension, const bool verbose, const bool find_hidden) {
     //// Main loop for finding files
     /// Walks all folders and adds found files to the filepath list
     for (const auto& item : std::filesystem::directory_iterator(cur_dir)) {
         // case its a folder
         if (std::filesystem::is_directory(item)) {
+            // hidden folder branch
+            if (is_hidden(item) && !find_hidden) {
+                if (verbose) {std::cout << "Hidden folder detected: " << item.path() << "\n";}
+                continue;
+            }
             //if (item.path().string().find(".git") == std::string::npos) {continue;}
             if (verbose) {std::cout << "Going to directory: " << item.path() << "\n";}
             std::vector<std::filesystem::path> new_vec = find_files(item, file_ext, verbose);
