@@ -45,7 +45,7 @@ struct flag_content{
 };
 //////////////////////////////////////////////
 
-structured_arg make_arg(bool is_flg, std::string flg, std::string cont) {
+inline structured_arg make_arg(bool is_flg, std::string flg, std::string cont) {
     return structured_arg{is_flg, flg, cont};
 }
 
@@ -166,7 +166,7 @@ inline void flag_content::find_common_flags() {
 }
 
 // Main entry point for processing cli arguments
-flag_content process_cli_arguments(int length, char *ptrs[]) {
+inline flag_content process_cli_arguments(int length, char *ptrs[]) {
     // transform into a vector of strings
     std::vector<std::string> arg_vector;
     for (int i = 1; i < length; i++) {
