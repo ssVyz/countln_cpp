@@ -39,7 +39,7 @@ bool is_hidden(const std::filesystem::path& item) {
     std::string path_str = item.string();
     int path_len = path_str.length();
     for (int i = path_len - 1; i >= 0; i--) {
-        if (path_str[i] == '/') {
+        if (path_str[i] == '/' || path_str[i] == '\\') {
             if (path_str[i+1] == '.') return true;
         }
     }
