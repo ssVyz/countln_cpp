@@ -37,7 +37,13 @@ bool extension_exists(const std::vector<std::string>& exts, std::string query) {
 
 // helper function that figures out if a path is a hidden folder, i.e. first letter is a "."
 bool is_hidden(const std::filesystem::path& item) {
-
+    std::string path_str = item.string();
+    int path_len = // !! find string length
+    for (int i = path_len - 1; i >= 0; i--) {
+        if (path_str(i) == '/') {
+            if (path_str(i+1) == '.') return true;
+        }
+    }
     return false;
 }
 
@@ -74,12 +80,13 @@ std::vector<std::filesystem::path> find_files(const std::filesystem::path& cur_d
         if (std::filesystem::is_directory(item)) {
             // hidden folder branch
             if (is_hidden(item) && !find_hidden) {
-                if (verbose) {std::cout << "Hidden folder detected: " << item.path() << "\n";}
+                if (verbose) {std::cout << "Hidden folder detected, skipping: " << item.path() << "\n";}
                 continue;
             }
             //if (item.path().string().find(".git") == std::string::npos) {continue;}
+            // go to directory
             if (verbose) {std::cout << "Going to directory: " << item.path() << "\n";}
-            std::vector<std::filesystem::path> new_vec = find_files(item, file_ext, verbose);
+            std::vector<std::filesystem::path> new_vec = find_files(item, exts, any_extension, verbose, find_hidden);
             result_vec.insert(result_vec.end(), new_vec.begin(), new_vec.end());
         }
         // case its a file
