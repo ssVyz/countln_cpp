@@ -34,7 +34,7 @@ int run_app(flag_content& args, bool verb) {
     //// insert further flag functions
     
     /// go to analysis loop
-    filepath_container files_lst = find_files_starter();
+    filepath_container files_lst = find_files_starter(wd, exts, verb, find_hidden);
 
 
     return 0;

@@ -15,18 +15,18 @@ counter add_counts(counter a, counter b) {
 
 // check if paths are empty, helper
 bool has_paths(filepath_container c) {
-    if (!c.paths == std::nullopt) return false;
+    if (c.paths == std::nullopt) return false;
     return true;
 }
 
 // check if extensions are empty, helper
 bool has_extensions(extensions_container c) {
-    if (!c.extensions == std::nullopt) return false;
+    if (c.extensions == std::nullopt) return false;
     return true;
 }
 
 // check if extension exists in an extension vector, helper
-bool extension_exists(const std::vector<std::string>& exts, std::string query) {
+bool extension_exists(std::vector<std::string>& exts, std::string query) {
     bool res = false;
     for (const std::string& item : exts) {
         if (item == query) res = true;
@@ -36,12 +36,12 @@ bool extension_exists(const std::vector<std::string>& exts, std::string query) {
 }
 
 // helper function that figures out if a path is a hidden folder, i.e. first letter is a "."
-bool is_hidden(const std::filesystem::path& item) {
+bool is_hidden(std::filesystem::path& item) {
     std::string path_str = item.string();
-    int path_len = // !! find string length
+    int path_len = path_str.length();
     for (int i = path_len - 1; i >= 0; i--) {
-        if (path_str(i) == '/') {
-            if (path_str(i+1) == '.') return true;
+        if (path_str[i] == '/') {
+            if (path_str[i+1] == '.') return true;
         }
     }
     return false;
@@ -50,7 +50,7 @@ bool is_hidden(const std::filesystem::path& item) {
 
 /// RECURSIVE FUNCTION entry point
 ///////////////////////////////
-filepath_container find_files_starter(const std::filesystem::path& cur_dir, const extensions_container& ext, const bool verbose, const bool find_hidden) {
+filepath_container find_files_starter(std::filesystem::path& cur_dir, extensions_container& ext, bool verbose, bool find_hidden) {
     // Use result_vec for easier processing in the loops. return product will be the result_container, can be returned early as nullopt
     filepath_container result_container{std::nullopt};
     std::vector<std::filesystem::path> result_vec;
@@ -62,7 +62,7 @@ filepath_container find_files_starter(const std::filesystem::path& cur_dir, cons
         exts = ext.extensions.value();
     }
     /// recursive function call
-    result_vec = find_files(cur_dir, exts, any_extension, verbose, hidden);
+    result_vec = find_files(cur_dir, exts, any_extension, verbose, find_hidden);
     // check return and return a container
     if (result_vec.empty()) return result_container;
     result_container.paths = result_vec;
@@ -72,14 +72,15 @@ filepath_container find_files_starter(const std::filesystem::path& cur_dir, cons
 
 /// FILEFINDER RECURSIVE FUNCTION
 ////////////////////////////////
-std::vector<std::filesystem::path> find_files(const std::filesystem::path& cur_dir, const std::vector<std::string>& exts, const bool any_extension, const bool verbose, const bool find_hidden) {
+std::vector<std::filesystem::path> find_files(std::filesystem::path& cur_dir, std::vector<std::string>& exts, bool any_extension, bool verbose, bool find_hidden) {
     //// Main loop for finding files
     /// Walks all folders and adds found files to the filepath list
+    std::vector<std::filesystem::path> result_vec{};
     for (const auto& item : std::filesystem::directory_iterator(cur_dir)) {
         // case its a folder
         if (std::filesystem::is_directory(item)) {
             // hidden folder branch
-            if (is_hidden(item) && !find_hidden) {
+            if (is_hidden(item.path()) && !find_hidden) {
                 if (verbose) {std::cout << "Hidden folder detected, skipping: " << item.path() << "\n";}
                 continue;
             }
@@ -92,7 +93,11 @@ std::vector<std::filesystem::path> find_files(const std::filesystem::path& cur_d
         // case its a file
         if (std::filesystem::is_regular_file(item)) {
             // std::cout << "Comparing: " << item.path().extension() << " with " << file_ext << "\n";
-            if (item.path().extension() == file_ext) {
+            std::string file_ext = "UNINITIALIZED";
+            if (!any_extension) {
+                file_ext = exts[0]; // PRELIMINARY
+            }
+            if (any_extension || item.path().extension() == file_ext) {
                 result_vec.push_back(item.path());
                 if (verbose) {std::cout << "Found file: " << item.path() << " CORRECT type!\n";}
             } else {
