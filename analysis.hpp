@@ -25,9 +25,14 @@ struct extensions_container {
 // functions
 counter add_counts(counter a, counter b);
 
-filepath_container find_files_starter(std::filesystem::path cur_dir, extensions_container& ext, bool verbose, bool find_hidden);
+bool has_paths(filepath_container c);
+bool has_extensions(extensions_container c);
+bool extension_exists(std::vector<std::string>& exts, std::string query);
+bool is_hidden(const std::filesystem::path& item);
 
-std::vector<std::filesystem::path> find_files(std::filesystem::path cur_dir, extensions_container& ext, bool any_extension, bool verbose, bool find_hidden);
+filepath_container find_files_starter(const std::filesystem::path& cur_dir, extensions_container& ext, bool verbose, bool find_hidden);
+
+std::vector<std::filesystem::path> find_files(const std::filesystem::path& cur_dir, std::vector<std::string>& ext, bool any_extension, bool verbose, bool find_hidden);
 
 counter execute_count(std::vector<std::filesystem::path> vec);
 

@@ -30,7 +30,7 @@ int run_app(flag_content& args, bool verb) {
         if (verb) std::cout << "Found the following extension: " << ext1 << "\n";
     }
     // hidden flag
-    bool find_hidden = false;
+    bool find_hidden = false; //PRELIMINARY
     //// insert further flag functions
     
     /// go to analysis loop
