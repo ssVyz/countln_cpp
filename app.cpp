@@ -5,6 +5,11 @@
 
 
 
+void pretty_result(const Counter& c, const std::string& ext) {
+    std::cout << "Found " << c.files << " files with the extension " << ext << " in this directory tree.\n";
+    std::cout << "Lines of code: " << c.lines << "\nChars (bytes): " << c.chars << "\n";
+}
+
 
 
 /// Main processing orchestrator
@@ -35,7 +40,12 @@ int run_app(flag_content& args, bool verb) {
     
     /// go to analysis loop
     filepath_container files_lst = find_files_starter(wd, exts, verb, find_hidden);
+    /// execute count
+    Counter c{0, 0, 0};
+    if (files_lst.has_paths()) c = execute_count(files_lst.paths);
 
+    // use the old pretty_result to print a result
+    pretty_result(c, ext1);
 
     return 0;
 }

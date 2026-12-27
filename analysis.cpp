@@ -46,7 +46,6 @@ bool is_hidden(const std::filesystem::path& item) {
     return false;
 }
 
-
 /// RECURSIVE FUNCTION entry point
 ///////////////////////////////
 filepath_container find_files_starter(const std::filesystem::path& cur_dir, extensions_container& ext, bool verbose, bool find_hidden) {
