@@ -35,9 +35,13 @@ int run_app(flag_content& args, bool verb) {
         exts.extensions = exts_lst;
         if (verb) std::cout << "Found the following extension: " << ext1 << "\n";
     }
+    /// THIS NEEDS IMPROVEMENT,
+    // 1. Should be able to type extension with or without dot. The dot should be added
+    // 2. Should be able to provide any number of args to be used as extensions
+
     // hidden flag
     bool find_hidden = false; //PRELIMINARY
-    //// insert further flag functions
+    //// THIS NEEDS IMPROVEMENT, insert further flag functions
     
     /// go to analysis loop
     filepath_container files_lst = find_files_starter(wd, exts, verb, find_hidden);
@@ -47,6 +51,8 @@ int run_app(flag_content& args, bool verb) {
 
     // use the old pretty_result to print a result
     pretty_result(c, ext1);
+    // THIS NEEDS IMPROVEMENT, The old pretty_result function does not account for any_extension or multiple extensions
+    // and does not show the working directory
 
     return 0;
 }

@@ -7,7 +7,7 @@
 #include "ctf.hpp"
 #include "app.hpp"
 
-const std::string VERSION = "countln version 0.0.1 (wip)";
+const std::string VERSION = "countln version 0.1.0 (initial working version)";
 const std::string INSTR = "Usage: $ countln [path] [extension] <flags>";
 
 // checks the early exit conditions
