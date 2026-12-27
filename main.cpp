@@ -1,3 +1,7 @@
+
+// v0.1.0, 27-12-26, dnz
+////////////////////////////////////
+
 #include <iostream>
 //ctf header contains string, vector, optional and filesystem
 #include "ctf.hpp"

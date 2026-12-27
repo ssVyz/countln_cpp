@@ -5,7 +5,7 @@
 
 
 
-void pretty_result(const Counter& c, const std::string& ext) {
+void pretty_result(const counter& c, const std::string& ext) {
     std::cout << "Found " << c.files << " files with the extension " << ext << " in this directory tree.\n";
     std::cout << "Lines of code: " << c.lines << "\nChars (bytes): " << c.chars << "\n";
 }
@@ -27,9 +27,10 @@ int run_app(flag_content& args, bool verb) {
     // initialize extension container. check if an extension is provided. If yes, push back to the extension container
     extensions_container exts;
     exts.extensions = std::nullopt;
+    std::string ext1 = "UNINITIALIZED";
     if (args.num_of_args() == 2) {
         std::vector<std::string> exts_lst;
-        std::string ext1 = args.fetch_arg_content(1).value();
+        ext1 = args.fetch_arg_content(1).value();
         exts_lst.push_back(ext1);
         exts.extensions = exts_lst;
         if (verb) std::cout << "Found the following extension: " << ext1 << "\n";
@@ -41,8 +42,8 @@ int run_app(flag_content& args, bool verb) {
     /// go to analysis loop
     filepath_container files_lst = find_files_starter(wd, exts, verb, find_hidden);
     /// execute count
-    Counter c{0, 0, 0};
-    if (files_lst.has_paths()) c = execute_count(files_lst.paths);
+    counter c{0, 0, 0};
+    if (has_paths(files_lst)) c = execute_count(files_lst.paths.value());
 
     // use the old pretty_result to print a result
     pretty_result(c, ext1);
